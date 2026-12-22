@@ -1,41 +1,256 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>woshishren</title>
-  <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      height: 100%;
-      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
-      background: #f5f6f8;
-      color: #222;
-    }
-    .wrap {
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 24px;
-    }
-    .brand {
-      font-size: 18px;
-      letter-spacing: 2px;
-      color: #888;
-    }
-    .main {
-      font-size: 48px;
-      font-weight: 700;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎄 祝宝毕圣诞快乐！！</title>
+<style>
+  :root{
+    --red:#e63946;
+    --green:#2a9d8f;
+    --gold:#ffd166;
+    --night:#0b1026;
+    --snow:#f8f9fa;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    font-family:"Microsoft YaHei","PingFang SC",sans-serif;
+    background:radial-gradient(ellipse at 50% -20%, #1b2a5e 0%, var(--night) 55%, #050818 100%);
+    color:#fff;
+    overflow-x:hidden;
+    min-height:100%;
+    position:relative;
+    perspective:1200px;
+  }
+
+  /* ===== 星空 ===== */
+  .stars{position:fixed;inset:0;z-index:1;pointer-events:none;}
+  .star{position:absolute;background:#fff;border-radius:50%;animation:twinkle 3s infinite ease-in-out;}
+  @keyframes twinkle{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.2)}}
+
+  /* ===== 雪花 ===== */
+  .snow{position:fixed;top:-20px;z-index:2;pointer-events:none;color:#fff;user-select:none;animation:fall linear infinite;}
+  @keyframes fall{
+    0%{transform:translateY(-20px) translateX(0) rotate(0deg);}
+    100%{transform:translateY(105vh) translateX(60px) rotate(360deg);}
+  }
+
+  /* ===== 飘落的闪星光点 ===== */
+  .sparkle{position:fixed;z-index:3;pointer-events:none;color:var(--gold);animation:sparkle 2s infinite ease-in-out;}
+  @keyframes sparkle{0%,100%{opacity:.1;transform:scale(.5) rotate(0deg)}50%{opacity:1;transform:scale(1.3) rotate(180deg)}}
+
+  /* ===== 顶部标题 ===== */
+  header{position:relative;z-index:10;text-align:center;padding:46px 16px 10px;}
+  h1.title{
+    display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px;
+    font-size:clamp(34px,6vw,64px);font-weight:900;letter-spacing:4px;
+  }
+  h1.title span{
+    display:inline-block;
+    background:linear-gradient(180deg,#ffe9a8,#ff5964 60%,#b3122f);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 6px 18px rgba(230,57,70,.35);
+    animation:bounce 1.6s infinite ease-in-out;
+    transform-origin:bottom center;
+  }
+  h1.title span:nth-child(1){animation-delay:0s}
+  h1.title span:nth-child(2){animation-delay:.1s}
+  h1.title span:nth-child(3){animation-delay:.2s}
+  h1.title span:nth-child(4){animation-delay:.3s}
+  h1.title span:nth-child(5){animation-delay:.4s}
+  h1.title span:nth-child(6){animation-delay:.5s}
+  h1.title span:nth-child(7){animation-delay:.6s}
+  h1.title span:nth-child(8){animation-delay:.7s}
+  h1.title span:nth-child(9){animation-delay:.8s}
+  @keyframes bounce{
+    0%,100%{transform:translateY(0) rotate(-3deg)}
+    50%{transform:translateY(-16px) rotate(3deg)}
+  }
+  .subtitle{margin-top:12px;font-size:18px;color:#cdd7ff;letter-spacing:3px;opacity:.9;}
+
+  /* ===== 视频舞台（3D 卡片，YouTube 常规宽度） ===== */
+  .stage{
+    position:relative;z-index:10;
+    width:min(920px,92vw);margin:26px auto 60px;
+    transform-style:preserve-3d;
+    animation:stageFloat 5s ease-in-out infinite;
+  }
+  @keyframes stageFloat{0%,100%{transform:rotateX(4deg) translateY(0)}50%{transform:rotateX(4deg) translateY(-12px)}}
+  .video-card{
+    position:relative;
+    border-radius:22px;
+    padding:14px;
+    background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.04));
+    border:1px solid rgba(255,255,255,.25);
+    box-shadow:0 30px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.25);
+    backdrop-filter:blur(6px);
+  }
+  .video-card::before{
+    content:"";position:absolute;inset:-2px;border-radius:24px;z-index:-1;
+    background:conic-gradient(from 0deg,#e63946,#ffd166,#2a9d8f,#e63946);
+    filter:blur(10px);opacity:.5;animation:rotateBorder 6s linear infinite;
+  }
+  @keyframes rotateBorder{to{transform:rotate(360deg)}}
+  video{
+    display:block;width:100%;aspect-ratio:16/9;border-radius:14px;
+    background:#000;box-shadow:0 10px 30px rgba(0,0,0,.5);
+  }
+  .tag{
+    position:absolute;top:-14px;left:24px;
+    background:linear-gradient(135deg,var(--red),#ff7a85);
+    padding:6px 16px;border-radius:20px;font-size:14px;letter-spacing:1px;
+    box-shadow:0 6px 14px rgba(230,57,70,.5);
+  }
+
+  /* ===== 圣诞老人驯鹿雪橇（页面上空飘过） ===== */
+  .sleigh{
+    position:fixed;top:14%;left:-260px;z-index:8;
+    font-size:44px;white-space:nowrap;
+    animation:flyAcross 14s linear infinite;
+    filter:drop-shadow(0 10px 12px rgba(0,0,0,.4));
+  }
+  .sleigh .santa{display:inline-block;animation:bob 1s ease-in-out infinite;}
+  @keyframes flyAcross{
+    0%{left:-260px;top:14%;}
+    25%{top:8%;}
+    50%{top:18%;}
+    75%{top:10%;}
+    100%{left:105%;top:14%;}
+  }
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+  /* ===== 小朋友追着跑 ===== */
+  .kids{position:fixed;bottom:12%;left:-200px;z-index:8;display:flex;gap:18px;animation:chase 18s linear infinite;}
+  .kids .kid{font-size:38px;animation:run 0.5s ease-in-out infinite alternate;}
+  .kids .kid:nth-child(2){animation-delay:.15s;}
+  .kids .kid:nth-child(3){animation-delay:.3s;}
+  @keyframes chase{0%{left:-200px}100%{left:105%}}
+  @keyframes run{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-10px) rotate(6deg)}}
+
+  /* ===== 底部雪地场景 ===== */
+  .scene{position:relative;z-index:5;margin-top:-40px;}
+  .ground{
+    position:relative;height:180px;
+    background:linear-gradient(180deg,#eef3ff 0%,#dbe6ff 60%,#c3d2f5 100%);
+    border-radius:50% 50% 0 0 / 60px 60px 0 0;
+  }
+  .deco{position:absolute;bottom:20px;display:flex;gap:40px;align-items:flex-end;flex-wrap:wrap;justify-content:center;width:100%;padding:0 20px;}
+  .deco .item{font-size:46px;animation:bob 2.4s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgba(0,0,0,.2));}
+  .deco .item:nth-child(2){animation-delay:.3s}
+  .deco .item:nth-child(3){animation-delay:.6s}
+  .deco .item:nth-child(4){animation-delay:.9s}
+  .deco .item:nth-child(5){animation-delay:1.2s}
+  .deco .item:nth-child(6){animation-delay:1.5s}
+
+  /* 礼物盒弹跳 */
+  .gift{display:inline-block;animation:giftJump 1.8s ease-in-out infinite;}
+  @keyframes giftJump{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-14px) scale(1.08)}}
+
+  footer{position:relative;z-index:10;text-align:center;padding:18px;color:#9fb0e6;font-size:14px;letter-spacing:2px;}
+
+  @media (max-width:600px){
+    .sleigh{font-size:30px;animation-duration:11s;}
+    .kids .kid{font-size:28px;}
+  }
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="brand">woshishren</div>
-    <div class="main">我是上海人</div>
+
+  <div class="stars" id="stars"></div>
+
+  <header>
+    <h1 class="title" id="title"></h1>
+    <div class="subtitle">🎅 温馨圣诞 · 冰雪之夜 ❄️</div>
+  </header>
+
+  <!-- 圣诞老人驯鹿雪橇：从左飘到右 -->
+  <div class="sleigh">
+    <span>🦌🦌</span>
+    <span class="santa">🎅🛷</span>
+    <span>🎁✨</span>
   </div>
+
+  <!-- 小朋友追赶 -->
+  <div class="kids">
+    <span class="kid">🧒</span>
+    <span class="kid">👧</span>
+    <span class="kid">👦</span>
+  </div>
+
+  <!-- 视频舞台 -->
+  <section class="stage">
+    <div class="video-card">
+      <div class="tag">🎬 圣诞专属视频</div>
+      <video src="assets/christmas.mp4" autoplay muted loop playsinline controls></video>
+    </div>
+  </section>
+
+  <!-- 雪地装饰场景 -->
+  <section class="scene">
+    <div class="ground">
+      <div class="deco">
+        <span class="item">🏠</span>
+        <span class="item">🎄</span>
+        <span class="item">⛄</span>
+        <span class="item gift">🎁</span>
+        <span class="item gift">🎀</span>
+        <span class="item">🔔</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>❄️ Merry Christmas · 愿你被温暖与惊喜包围 ❄️</footer>
+
+<script>
+  // 标题逐字拆分（每个字独立弹跳动画）
+  const text = "祝宝毕圣诞快乐！！";
+  const titleEl = document.getElementById("title");
+  [...text].forEach(ch => {
+    const s = document.createElement("span");
+    s.textContent = ch;
+    titleEl.appendChild(s);
+  });
+
+  // 生成星空
+  const stars = document.getElementById("stars");
+  for(let i=0;i<60;i++){
+    const st = document.createElement("div");
+    st.className = "star";
+    const size = Math.random()*3+1;
+    st.style.width = size+"px";
+    st.style.height = size+"px";
+    st.style.left = Math.random()*100+"%";
+    st.style.top = Math.random()*100+"%";
+    st.style.animationDelay = Math.random()*3+"s";
+    stars.appendChild(st);
+  }
+
+  // 生成雪花
+  const snowChars = ["❄","❅","❆","*"];
+  for(let i=0;i<40;i++){
+    const s = document.createElement("div");
+    s.className = "snow";
+    s.textContent = snowChars[Math.floor(Math.random()*snowChars.length)];
+    s.style.left = Math.random()*100+"%";
+    s.style.fontSize = (Math.random()*16+10)+"px";
+    s.style.opacity = Math.random()*0.7+0.3;
+    s.style.animationDuration = (Math.random()*5+5)+"s";
+    s.style.animationDelay = Math.random()*5+"s";
+    document.body.appendChild(s);
+  }
+
+  // 闪闪发光的金色彩屑
+  for(let i=0;i<25;i++){
+    const sp = document.createElement("div");
+    sp.className = "sparkle";
+    sp.textContent = "✦";
+    sp.style.left = Math.random()*100+"%";
+    sp.style.top = Math.random()*100+"%";
+    sp.style.fontSize = (Math.random()*14+10)+"px";
+    sp.style.animationDelay = Math.random()*2+"s";
+    document.body.appendChild(sp);
+  }
+</script>
 </body>
 </html>
